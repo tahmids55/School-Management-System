@@ -1,7 +1,10 @@
-import { Alert, Button, Card, Col, Empty, Row, Spin, Table } from 'antd';
+import { useState } from 'react';
+import { Alert, Button, Card, Col, Empty, Row, Segmented, Spin, Table } from 'antd';
+import { CalendarOutlined, UnorderedListOutlined } from '@ant-design/icons';
 import type { DayRecord } from '../../api/attendance';
 import { errorMessage } from '../../api/client';
 import { useAuth } from '../../auth/AuthContext';
+import AttendanceCalendar from '../../components/AttendanceCalendar';
 import { PageHeader, StatCard, StatusTag } from '../../components/common';
 import { thisSchoolYearRange, useStudentAttendanceThisYear } from '../../hooks/useStudentAttendance';
 import { formatDate, formatPercent } from '../../utils/format';
@@ -12,6 +15,7 @@ export default function MyAttendancePage() {
   const { year } = thisSchoolYearRange();
   const query = useStudentAttendanceThisYear(user?.studentId);
   const summary = query.data;
+  const [view, setView] = useState<'calendar' | 'list'>('calendar');
 
   let body;
   if (!user?.studentId) {
@@ -62,19 +66,36 @@ export default function MyAttendancePage() {
           />
         )}
 
-        <Card styles={{ body: { padding: 0 } }}>
-          <Table<DayRecord>
-            rowKey="date"
-            dataSource={summary.records}
-            pagination={{ pageSize: 20, hideOnSinglePage: true }}
-            scroll={{ x: 'max-content' }}
-            columns={[
-              { title: 'Date', dataIndex: 'date', render: (value: string) => formatDate(value) },
-              { title: 'Status', dataIndex: 'status', render: (value: string) => <StatusTag value={value} /> },
-              { title: 'Remarks', dataIndex: 'remarks', render: (value?: string | null) => value || '-' },
-            ]}
-            locale={{ emptyText: <Empty description="No attendance recorded yet" /> }}
-          />
+        <Card
+          extra={
+            <Segmented
+              size="small"
+              value={view}
+              onChange={(v) => setView(v as 'calendar' | 'list')}
+              options={[
+                { label: 'Calendar', value: 'calendar', icon: <CalendarOutlined /> },
+                { label: 'List', value: 'list', icon: <UnorderedListOutlined /> },
+              ]}
+            />
+          }
+          styles={{ body: view === 'list' ? { padding: 0 } : undefined }}
+        >
+          {view === 'calendar' ? (
+            <AttendanceCalendar records={summary.records} />
+          ) : (
+            <Table<DayRecord>
+              rowKey="date"
+              dataSource={summary.records}
+              pagination={{ pageSize: 20, hideOnSinglePage: true }}
+              scroll={{ x: 'max-content' }}
+              columns={[
+                { title: 'Date', dataIndex: 'date', render: (value: string) => formatDate(value) },
+                { title: 'Status', dataIndex: 'status', render: (value: string) => <StatusTag value={value} /> },
+                { title: 'Remarks', dataIndex: 'remarks', render: (value?: string | null) => value || '-' },
+              ]}
+              locale={{ emptyText: <Empty description="No attendance recorded yet" /> }}
+            />
+          )}
         </Card>
       </>
     );
