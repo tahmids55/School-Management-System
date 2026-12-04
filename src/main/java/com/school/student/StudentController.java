@@ -6,11 +6,13 @@ import com.school.student.StudentDtos.StatusRequest;
 import com.school.student.StudentDtos.StudentRequest;
 import com.school.student.StudentDtos.StudentResponse;
 import com.school.student.StudentDtos.StudentSummary;
+import com.school.user.UserDtos.TemporaryPasswordResponse;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -89,6 +91,12 @@ public class StudentController {
     @PutMapping("/{id}")
     public ResponseEntity<StudentResponse> update(@PathVariable Long id, @Valid @RequestBody StudentRequest request) {
         return ResponseEntity.ok(studentService.update(id, request));
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PostMapping("/{id}/account")
+    public ResponseEntity<TemporaryPasswordResponse> createAccount(@PathVariable Long id) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(studentService.createAccount(id));
     }
 
     @PreAuthorize("hasRole('ADMIN')")

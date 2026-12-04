@@ -6,6 +6,7 @@ import { errorMessage, fieldErrors } from '../../api/client';
 import { classKeys } from '../../api/classes';
 import {
   createStudent,
+  createStudentAccount,
   studentKeys,
   updateStudent,
   type Gender,
@@ -65,7 +66,7 @@ export default function StudentFormDrawer({ open, student, onClose, onSaved }: P
   }, [open, student, form]);
 
   const save = useMutation({
-    mutationFn: (values: FormValues) => {
+    mutationFn: async (values: FormValues) => {
       const request: StudentRequest = {
         ...values,
         dateOfBirth: toIsoDate(values.dateOfBirth) ?? '',
@@ -76,14 +77,20 @@ export default function StudentFormDrawer({ open, student, onClose, onSaved }: P
         classId: values.classId ?? null,
         rollNo: values.classId ? (values.rollNo ?? null) : null,
       };
-      if (editing) return updateStudent(student.id, request);
-      return createStudent({ ...request, createAccount: Boolean(values.createAccount) }).then((created) => {
-        // The server returns the temporary password only in this response: show it now, once.
-        if (created.account) {
-          showTemporaryPassword(created.account.username, created.account.temporaryPassword);
+      if (editing) {
+        const updated = await updateStudent(student.id, request);
+        if (!student.username && values.createAccount) {
+          const account = await createStudentAccount(student.id);
+          showTemporaryPassword(account.username, account.temporaryPassword);
         }
-        return created.student;
-      });
+        return updated;
+      }
+      const created = await createStudent({ ...request, createAccount: Boolean(values.createAccount) });
+      // The server returns the temporary password only in this response: show it now, once.
+      if (created.account) {
+        showTemporaryPassword(created.account.username, created.account.temporaryPassword);
+      }
+      return created.student;
     },
     onSuccess: (saved) => {
       feedback.message.success(editing ? 'Student updated' : `${saved.fullName} admitted`);
@@ -243,8 +250,8 @@ export default function StudentFormDrawer({ open, student, onClose, onSaved }: P
               <Input placeholder="+8801..." inputMode="tel" />
             </Form.Item>
           </Col>
-          {/* Only when admitting: an admin is the only one who can create a student login. */}
-          {!editing && (
+          {/* Shown when admitting, or when editing a student who does not have a login yet. */}
+          {(!editing || !student?.username) && (
             <Col xs={24}>
               <Form.Item
                 name="createAccount"

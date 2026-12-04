@@ -160,6 +160,29 @@ public class StudentService {
         return StudentResponse.from(studentRepository.saveAndFlush(student));
     }
 
+    /** Creates a STUDENT login for an existing active student who does not have one yet. */
+    @Transactional
+    public TemporaryPasswordResponse createAccount(Long id) {
+        Student student = findStudent(id);
+        if (student.getUser() != null) {
+            throw new ConflictException("Student already has a login account");
+        }
+        if (!student.isActive()) {
+            throw new BusinessRuleException("Only active students can receive a login account");
+        }
+        String email = normalizeEmail(student.getEmail());
+        if (email == null) {
+            throw new BusinessRuleException("An email address is required to create a student login");
+        }
+        UserService.NewAccount account = userService.createAccount(
+                student.getAdmissionNo().toLowerCase(Locale.ROOT), email, student.getFullName(), Role.STUDENT);
+        student.setUser(account.user());
+        studentRepository.saveAndFlush(student);
+        auditService.record("STUDENT_LOGIN_CREATED", ENTITY_TYPE, String.valueOf(id),
+                "Created login " + account.user().getUsername() + " for " + label(student));
+        return TemporaryPasswordResponse.from(account);
+    }
+
     /**
      * The soft delete. A non-ACTIVE status disables the student's login (if any);
      * becoming ACTIVE again needs a free seat in the student's class.
