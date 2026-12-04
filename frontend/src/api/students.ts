@@ -113,6 +113,16 @@ export async function updateStudent(id: number, request: StudentRequest): Promis
   return data;
 }
 
+/** POST /students/{id}/account (ADMIN). Creates a login for an existing student without one. */
+export async function createStudentAccount(
+  id: number,
+): Promise<{ username: string; temporaryPassword: string }> {
+  const { data } = await api.post<{ username: string; temporaryPassword: string }>(
+    `/students/${id}/account`,
+  );
+  return data;
+}
+
 /** PATCH /students/{id}/status (ADMIN). A non-active student cannot log in. */
 export async function changeStudentStatus(id: number, status: StudentStatus): Promise<Student> {
   const { data } = await api.patch<Student>(`/students/${id}/status`, { status });
