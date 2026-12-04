@@ -509,7 +509,7 @@ public class DemoDataSeeder implements ApplicationRunner {
                 .atZone(clock.getZone()).toInstant();
         noticeRepository.saveAll(List.of(
                 new Notice("Welcome to the new academic year",
-                        "Welcome back to Greenfield High School. Classes run Sunday to Thursday, 8:00 to 13:30.",
+                        "Welcome back to Teligati High School. Classes run Sunday to Thursday, 8:00 to 13:30.",
                         NoticeAudience.ALL, true, DemoPlan.notAfter(newYear, now)),
                 new Notice("Annual Examination schedule",
                         "The Annual Examination runs from 25 November to 10 December. "

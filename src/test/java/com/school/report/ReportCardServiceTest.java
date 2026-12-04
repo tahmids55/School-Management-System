@@ -65,7 +65,7 @@ class ReportCardServiceTest {
         service = new ReportCardService(
                 examRepository, studentRepository, schoolClassRepository, resultService,
                 studentAccessGuard, new ReportRendererFactory(),
-                Clock.fixed(FIXED_NOW, ZoneId.of("Asia/Dhaka")), "Greenfield High School"
+                Clock.fixed(FIXED_NOW, ZoneId.of("Asia/Dhaka")), "Teligati High School"
         );
         AcademicYear year = new AcademicYear("2026", LocalDate.of(2026, 1, 1), LocalDate.of(2026, 12, 31));
         ReflectionTestUtils.setField(year, "id", 1L);

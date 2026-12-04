@@ -44,7 +44,7 @@ public class ReportCardService {
             StudentAccessGuard studentAccessGuard,
             ReportRendererFactory rendererFactory,
             Clock clock,
-            @Value("${app.school.name:Greenfield High School}") String schoolName
+            @Value("${app.school.name:Teligati High School}") String schoolName
     ) {
         this.examRepository = examRepository;
         this.studentRepository = studentRepository;
