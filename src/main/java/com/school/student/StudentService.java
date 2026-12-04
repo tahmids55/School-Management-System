@@ -40,6 +40,10 @@ public class StudentService {
     public static final String AUDIT_STATUS_CHANGED = "STUDENT_STATUS_CHANGED";
 
     private static final Sort EXPORT_SORT = Sort.by("admissionNo");
+    private static final Set<String> ALLOWED_SORT_FIELDS = Set.of(
+            "id", "admissionNo", "firstName", "lastName", "gender", "dateOfBirth",
+            "email", "phone", "rollNo", "status", "admissionDate", "createdAt", "updatedAt"
+    );
 
     private final StudentRepository studentRepository;
     private final SchoolClassRepository schoolClassRepository;
@@ -71,6 +75,7 @@ public class StudentService {
      */
     @Transactional(readOnly = true)
     public PageResponse<StudentSummary> search(String q, Long classId, StudentStatus status, Pageable pageable) {
+        validateSort(pageable.getSort());
         Specification<Student> spec = StudentSpecifications.search(q, classId, status);
         if (!SecurityUtils.hasRole("ADMIN")) {
             Set<Long> ownClasses = accessGuard.teacherClassIds();
@@ -272,5 +277,13 @@ public class StudentService {
 
     static String blankToNull(String value) {
         return value == null || value.isBlank() ? null : value.trim();
+    }
+
+    private static void validateSort(Sort sort) {
+        for (Sort.Order order : sort) {
+            if (!ALLOWED_SORT_FIELDS.contains(order.getProperty())) {
+                throw new IllegalArgumentException("Invalid sort field: " + order.getProperty());
+            }
+        }
     }
 }

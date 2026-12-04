@@ -294,6 +294,15 @@ class StudentServiceTest {
     }
 
     @Test
+    void search_rejectsInvalidSortFieldBeforeTouchingDatabase() {
+        assertThatThrownBy(() -> service.search(null, null, null,
+                PageRequest.of(0, 20, org.springframework.data.domain.Sort.by("password"))))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Invalid sort field: password");
+        verifyNoInteractions(studentRepository);
+    }
+
+    @Test
     @SuppressWarnings("unchecked")
     void search_asTeacher_queriesWithTheOwnClassFilter_asAdminWithout() {
         when(studentRepository.findAll(any(Specification.class), any(PageRequest.class)))
