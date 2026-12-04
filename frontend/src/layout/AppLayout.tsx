@@ -20,8 +20,8 @@ const { Sider, Header, Content } = Layout;
 function Brand() {
   return (
     <Link to="/" className="brand">
-      <span className="brand-mark">G</span>
-      <span className="brand-name">Greenfield School</span>
+      <span className="brand-mark">T</span>
+      <span className="brand-name">Teligati High School</span>
     </Link>
   );
 }

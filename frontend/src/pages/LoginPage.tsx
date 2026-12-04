@@ -55,8 +55,8 @@ export default function LoginPage() {
           ))}
         </div>
         <div className="login-brand-name">
-          <span className="login-mark">G</span>
-          <span>Greenfield High School</span>
+          <span className="login-mark">T</span>
+          <span>Teligati High School</span>
         </div>
         <div>
           <h1 className="login-headline">Everything your school runs on, in one place.</h1>
@@ -71,8 +71,8 @@ export default function LoginPage() {
         <div className="login-form">
           {/* On phones the brand column is hidden, so show the name here. */}
           <div className="login-compact-brand">
-            <span className="login-mark">G</span>
-            <span>Greenfield High School</span>
+            <span className="login-mark">T</span>
+            <span>Teligati High School</span>
           </div>
 
           <Title level={2} style={{ marginBottom: 4 }}>

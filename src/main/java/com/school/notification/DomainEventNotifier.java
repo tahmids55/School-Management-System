@@ -8,6 +8,7 @@ import com.school.notification.sms.SmsSender;
 import com.school.user.Role;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
@@ -25,6 +26,7 @@ import java.util.Objects;
  * the original action is already committed and must never be undone or reported as failed.
  */
 @Component
+@Lazy(false)
 public class DomainEventNotifier {
 
     static final String NOTICE_TITLE = "New notice";

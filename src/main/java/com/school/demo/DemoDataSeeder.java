@@ -37,6 +37,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -72,6 +73,7 @@ import java.util.Random;
  * one sheet live, then publishing succeeds (it fails while a sheet is missing).
  */
 @Component
+@Lazy(false)
 @Order(2)
 public class DemoDataSeeder implements ApplicationRunner {
 
@@ -507,7 +509,7 @@ public class DemoDataSeeder implements ApplicationRunner {
                 .atZone(clock.getZone()).toInstant();
         noticeRepository.saveAll(List.of(
                 new Notice("Welcome to the new academic year",
-                        "Welcome back to Greenfield High School. Classes run Sunday to Thursday, 8:00 to 13:30.",
+                        "Welcome back to Teligati High School. Classes run Sunday to Thursday, 8:00 to 13:30.",
                         NoticeAudience.ALL, true, DemoPlan.notAfter(newYear, now)),
                 new Notice("Annual Examination schedule",
                         "The Annual Examination runs from 25 November to 10 December. "
