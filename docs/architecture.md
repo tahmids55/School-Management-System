@@ -88,7 +88,7 @@ sequenceDiagram
 
 ## 4. Frontend Architecture (`frontend/`)
 
-- **Stack:** React 18, TypeScript 5 (strict), Vite 6, Ant Design 5, React Query 5, React Router 6, Axios, Recharts 3, Day.js.
+- **Stack:** React 18, TypeScript 5 (strict), Vite 6, Ant Design 5, React Query 5, React Router 7, Axios, Recharts 3, Day.js.
 - **Modular Routing:** Each feature registers its routes in `frontend/src/pages/<feature>/*.routes.tsx` discovered via `frontend/src/routes/registry.ts` — adding a screen never requires editing `App.tsx`.
 - **Auth Refresh Sharing:** `frontend/src/api/client.ts` queues concurrent `401` responses behind a single `POST /api/v1/auth/refresh` call and retries them cleanly.
 - **Single-Artifact Build:** `npm run build` compiles directly into `src/main/resources/static/`, and `SpaWebConfig` forwards non-API client routes to `index.html`.
