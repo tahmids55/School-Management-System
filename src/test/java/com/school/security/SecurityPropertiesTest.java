@@ -128,6 +128,7 @@ class SecurityPropertiesTest {
         contextRunner
                 .withPropertyValues(
                         "spring.profiles.active=prod",
+                        "spring.main.lazy-initialization=true",
                         "app.security.jwt.secret=" + SecurityPropertiesValidator.ENV_EXAMPLE_PLACEHOLDER,
                         "app.security.jwt.issuer=school-management",
                         "app.security.jwt.access-token-ttl=15m",
@@ -140,6 +141,7 @@ class SecurityPropertiesTest {
         contextRunner
                 .withPropertyValues(
                         "spring.profiles.active=prod",
+                        "spring.main.lazy-initialization=true",
                         "app.security.jwt.secret=k9MxP2vL8qR4tW7yN1zC5bF0hJ3dG6sA8eU",
                         "app.security.jwt.issuer=school-management",
                         "app.security.jwt.access-token-ttl=15m",

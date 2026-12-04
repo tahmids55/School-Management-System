@@ -1,6 +1,7 @@
 package com.school.security;
 
 import jakarta.annotation.PostConstruct;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.core.env.Environment;
 import org.springframework.core.env.Profiles;
 import org.springframework.stereotype.Component;
@@ -13,6 +14,7 @@ import java.util.Locale;
  * Fails fast when the JWT secret is too short in bytes or still uses a placeholder in prod.
  */
 @Component
+@Lazy(false)
 public class SecurityPropertiesValidator {
 
     public static final String ENV_EXAMPLE_PLACEHOLDER =
