@@ -37,6 +37,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -72,6 +73,7 @@ import java.util.Random;
  * one sheet live, then publishing succeeds (it fails while a sheet is missing).
  */
 @Component
+@Lazy(false)
 @Order(2)
 public class DemoDataSeeder implements ApplicationRunner {
 
