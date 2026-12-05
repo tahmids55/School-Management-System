@@ -6,31 +6,31 @@ The application is a **modular monolith** packaged as a single executable Spring
 
 ```mermaid
 flowchart TB
-    subgraph Client ["Client Layer"]
-        UI["React 18 + TypeScript 5 + Ant Design 5 + React Query 5"]
+    subgraph Client["Client Layer"]
+        UI["React 18, TypeScript 5, Ant Design 5, React Query 5"]
     end
 
-    subgraph Web ["Spring Boot 3.5 Web & Security Layer"]
-        Filters["RequestIdFilter -> Spring Security JWT -> AccountStateFilter"]
-        Controllers["Feature REST Controllers (/api/v1/**) + @PreAuthorize"]
-        ExHandler["GlobalExceptionHandler (RFC 7807 problem+json)"]
+    subgraph Web["Spring Boot 3.5 Web and Security Layer"]
+        Filters["RequestIdFilter, Spring Security JWT, AccountStateFilter"]
+        Controllers["18 Feature REST Controllers - /api/v1 with PreAuthorize"]
+        ExHandler["GlobalExceptionHandler - RFC 7807 problem+json"]
     end
 
-    subgraph Domain ["Service & Domain Layer"]
-        Services["Feature Services (@Transactional) + AccessGuard"]
-        Patterns["Grading Strategy | Report Builder/Template/Factory | Dashboard Facade | Payment/SMS Adapters"]
-        Events["Spring ApplicationEventPublisher -> DomainEventNotifier (@TransactionalEventListener AFTER_COMMIT)"]
+    subgraph Domain["Service and Domain Layer"]
+        Services["Feature Services and AccessGuard"]
+        Patterns["Grading Strategy, Report Builder-Template-Factory, Dashboard Facade, Adapters"]
+        Events["ApplicationEventPublisher and DomainEventNotifier AFTER_COMMIT"]
     end
 
-    subgraph Data ["Persistence Layer"]
-        Repos["Spring Data JPA Repositories (JOIN FETCH, Pagination)"]
-        DB[("PostgreSQL 16 (Flyway V1__initial_schema.sql)")]
+    subgraph Data["Persistence Layer"]
+        Repos["Spring Data JPA Repositories - JOIN FETCH and Pagination"]
+        DB[("PostgreSQL 16 - Flyway V1__initial_schema.sql")]
     end
 
-    UI -->|HTTPS JSON + Bearer JWT| Filters
+    UI -->|"HTTPS JSON and Bearer JWT"| Filters
     Filters --> Controllers
     Controllers --> Services
-    Controllers -.->|Exceptions| ExHandler
+    Controllers -.->|"Exceptions"| ExHandler
     Services --> Patterns
     Services --> Events
     Services --> Repos
